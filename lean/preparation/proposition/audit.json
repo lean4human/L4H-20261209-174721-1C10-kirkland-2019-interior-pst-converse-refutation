@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A two-vertex path has no interior vertex. A three-vertex path has one interior vertex fixed by reflection. Four vertices are the first admissible size.",
+      "clause": "path-domain",
+      "conclusion": "The same chosen path and potential map enter both the interior premise and the endpoint conclusion.",
+      "definitions": "The paper's n vertices become Fin (m + 1) with m = n − 1. The m weights are indexed by the starting vertex of each consecutive edge.",
+      "dependencies": "The consecutive vertex and edge families are explicit Fin domains. The source specifications are §1 for labels and §2, p. 3, equation (1) for weights and potentials.",
+      "hypotheses": "The lower bound 3 ≤ m expresses n ≥ 4. The predicate ∀ k, 0 < r k imposes strict positivity on all m edge weights. Each potential may be any real number.",
+      "nonvacuity": "The archived result instantiates this domain at m = 4 with four strictly positive weights and the identically zero potential.",
+      "quantifiers": "The target ranges over every natural size, every real edge-weight map, and every real potential map before choosing an interior vertex.",
+      "scope_and_credit": "Kirkland, McLaren, Pereira, Plosker and Zhang supply the weighted-path model. The zero-based parametrization is used in the frozen TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final edge connects indices m − 1 and m. The index proofs rely on the larger vertex being in Fin (m + 1). The zero map q gives the path without potentials.",
+      "clause": "adjacency-hamiltonian",
+      "conclusion": "Both transfers use the identical adjacency Hamiltonian, the real symmetric tridiagonal matrix A from equation (1).",
+      "definitions": "The first branch is the diagonal potential. The two unit-step branches select the weight of the edge with smaller index. All other entries are zero.",
+      "dependencies": "Matrix.of, real-to-complex coercion, finite indices and the adjacent-index bound proofs suffice for this exact entry definition.",
+      "hypotheses": "The inputs r and q are real, and the entries are cast to complex numbers for the propagator. Positivity of r is enforced by the enclosing proposition.",
+      "nonvacuity": "The fixed five-vertex witness has a concrete tridiagonal adjacency matrix with all four consecutive edges present and zero diagonal.",
+      "quantifiers": "The matrix constructor defines the entry for every ordered pair of vertices in Fin (m + 1).",
+      "scope_and_credit": "Equation (1), p. 3, credits the authors for the adjacency convention. This registration uses A for XX dynamics. The proof of Proposition 2.1 also discusses L for XXX dynamics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the exponential is the identity and any distinct-vertex entry is zero. For real symmetric H, changing the time sign conjugates each entry and preserves its squared modulus.",
+      "clause": "perfect-state-transfer",
+      "conclusion": "The equality to one matches the paper's basis-entry definition on p. 3. It asks for exact perfect state transfer.",
+      "definitions": "The two negative signs in the scalar action give the exponent i t H. Complex.normSq is the squared modulus of the entry selected by a and b.",
+      "dependencies": "The frozen definition uses Mathlib's NormedSpace.exp on the complex matrix and Complex.normSq on its entry. Section 2 defines the matching matrix exponential observable.",
+      "hypotheses": "The enclosing proposition enforces positive readout time and distinct vertex labels for each invocation, through the mirror-pair hypotheses and endpoint bounds.",
+      "nonvacuity": "The upstream interior_transfer declaration is stated with this squared-modulus condition at a strictly positive time on the explicit five-vertex path.",
+      "quantifiers": "The predicate is defined for a given matrix, real readout time and ordered pair of finite vertices. The proposition binds each readout time existentially.",
+      "scope_and_credit": "The mathematical observable and its sign convention are from §2, p. 3 of Kirkland et al. The archived proof uses HasPST for the same test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoints are outside the interior range. At odd n the single central vertex fails the distinctness guard, and at even n no vertex is fixed by reflection.",
+      "clause": "interior-reflection",
+      "conclusion": "The selected transfer pair is j and its reflection on the same path. Either orientation gives the same PST condition because H is symmetric.",
+      "definitions": "Writing the paper's j as j.val + 1 sends the reflected label n + 1 − j to value m − j.val. Fin.rev implements this reflection.",
+      "dependencies": "The frozen guard uses finite vertex values, with Fin.rev in the premise. The distinct-vertex convention comes from §2, p. 3.",
+      "hypotheses": "The two inequalities select exactly the interior indices. The inequality against m − j.val excludes the central fixed point, as PST in §2 is between different vertices.",
+      "nonvacuity": "With m = 4 the index 1 satisfies both interior bounds and differs from its reverse of value 3. These are labels 2 and 4 in the paper.",
+      "quantifiers": "Every interior vertex is tested after the path is chosen. Quantifying each such vertex in the implication covers the paper's premise that some eligible pair transfers.",
+      "scope_and_credit": "The mirror pair and interior range are from Proposition 2.1 on p. 5. The exclusion of self-transfer makes the paper's pair convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A time of zero cannot witness the premise. A reflection fixing j is excluded before the transfer predicate is applied.",
+      "clause": "interior-premise",
+      "conclusion": "Interior PST is the antecedent of the implication posed after Proposition 2.1. The consequent is endpoint PST for the same Hamiltonian.",
+      "definitions": "Fin.rev j is the mirror vertex, and hasPST evaluates the squared modulus of its propagator entry paired with j.",
+      "dependencies": "The premise directly uses the local adjacency Hamiltonian, the finite reversal and the transfer definition. It follows the p. 5 statement of the converse.",
+      "hypotheses": "The transfer uses the chosen r and q. The positivity and distinct interior pair come from preceding guards. The eigenvector coordinates may vanish.",
+      "nonvacuity": "The fixed declaration interior_transfer supplies a positive-time witness for the two noncentral interior vertices of the archived path.",
+      "quantifiers": "For each fixed path and admissible mirror vertex, the premise asserts the existence of one positive real time for that pair.",
+      "scope_and_credit": "The open direction belongs to the five paper authors. TrureTuring provides an instance that satisfies this interior premise in its later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every positive endpoint time is eligible, including the interior readout time. The source question contains no fixed readout normalization for this implication.",
+      "clause": "endpoint-conclusion",
+      "conclusion": "The asserted positive endpoint time is the conclusion of the converse asked on p. 5. The requested conclusion concerns existence of endpoint transfer at any positive readout time.",
+      "definitions": "The endpoints 1 and n in paper numbering become zero and Fin.last m. The same hasPST test is applied to their adjacency propagator entry.",
+      "dependencies": "Only the endpoint labels and the local transfer predicate occur in the conclusion. Proposition 2.1 and the p. 3 PST definition determine the interpretation.",
+      "hypotheses": "The conclusion is conditional on interior PST and uses the same path size, weight map and potential map as the premise.",
+      "nonvacuity": "The cited result applies the universal target to a valid interior witness and rules out every endpoint time for that path by no_endpoint_transfer.",
+      "quantifiers": "The conclusion has a fresh existential real variable s. The interior witness t remains bound in the premise. Any positive endpoint time s suffices, including t.",
+      "scope_and_credit": "The authors ask the converse for perfect state transfer. The separate rational-weight conjecture on p. 14 fixes time π, while this question allows a positive endpoint time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes both full support at j and vanishing of at least one eigenvector coordinate there. The conditional converse in Proposition 2.1 addresses the full-support case.",
+      "clause": "eigenvector-support",
+      "conclusion": "The frozen Lean target states the positive universal implication. The separately archived result proves its negation, using a single eligible path and vertex.",
+      "definitions": "Vanishing at j refers to the j-th basis coordinate of an eigenvector of the adjacency matrix H. The frozen implication leaves that coordinate unrestricted.",
+      "dependencies": "The frozen target adds only the explicit path, pair and time conditions. The proof after Proposition 2.1 on p. 6 explains how a vanishing coordinate removes a phase constraint.",
+      "hypotheses": "The proposition immediately preceding the question already gives the converse when every eigenvector is nonzero at j. The question asks if dropping this support condition preserves the implication.",
+      "nonvacuity": "The archived kernel eigenvector has zero at the chosen interior coordinate. The result supplies interior PST for this path and rules out endpoint PST.",
+      "quantifiers": "The statement quantifies over every admissible path and mirror pair. The eligibility conditions leave eigenvector support unrestricted.",
+      "scope_and_credit": "The open question is attributed to Kirkland, McLaren, Pereira, Plosker and Zhang. The later five-vertex adjacency refutation is attributed to TrureTuring at the pinned commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78c5605ca730d84c608110957294e54e7fb73cc17db421ddc4cd350abdae53fd",
+  "repository": "lean4human/L4H-20261209-174721-1C10-kirkland-2019-interior-pst-converse-refutation",
+  "reviewer_operation": "site-review-ChbfeQGLVDHfQl1-HxUTw_QafuaBePIYQlX_bLkXIO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean together account for the whole positive adjacency implication from the question after Proposition 2.1. The paper's §1 numbering, §2 p. 3 transfer definition and equation (1) give the domain and Hamiltonian. Page 5 supplies the direction, interior pair and removed support condition. Page 6 explains the absent phase constraint, and the endpoint existential expresses the full conclusion, with its own positive time. The p. 14 rational-weight conjecture and the p. 5 PGST observation have independent coordinates and assertions.",
+  "source_digest": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d",
+  "target_id": "proposition"
+}
