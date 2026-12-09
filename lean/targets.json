@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174721-1C10-kirkland-2019-interior-pst-converse-refutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such path and every interior vertex $j$ with $2\\le j\\le n-1$ and $j\\ne n+1-j$, does perfect state transfer between $j$ and its reflected vertex $n+1-j$ at some time $t>0$ imply perfect state transfer between the endpoints $1$ and $n$ at some time $s>0$? The time $s$ may differ from $t$.\n\nThe question allows eigenvectors of $H$ whose $j$-th coordinate is zero.",
+          "title": "Kirkland et al.’s converse for interior perfect state transfer on weighted paths",
+          "value": "The implication asks whether perfect state transfer at an interior mirror pair certifies transfer between the endpoints when that pair may miss part of the spectrum."
+        },
+        "zh": {
+          "statement": "对每条这样的路径及每个满足 $2\\le j\\le n-1$、$j\\ne n+1-j$ 的内点 $j$，若 $j$ 与其镜像顶点 $n+1-j$ 在某个时刻 $t>0$ 发生完美态转移，两端点 $1$ 与 $n$ 是否也会在某个时刻 $s>0$ 发生完美态转移？允许 $s$ 与 $t$ 不同。\n\n本题允许 $H$ 存在第 $j$ 个坐标为零的特征向量。",
+          "title": "Kirkland 等人的加权路径内点完美态转移逆命题",
+          "value": "这个逆命题判定，当某些特征向量在所选内点的坐标为零时，一对镜像内点之间的完美态转移能否保证两端点之间也发生完美态转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steve Kirkland",
+          "Darian McLaren",
+          "Rajesh Pereira",
+          "Sarah Plosker",
+          "Xiaohong Zhang"
+        ],
+        "locator": "§2, printed and PDF p. 5, the open question immediately after Proposition 2.1, beginning “It is an open question if the converse holds”. The definition of perfect state transfer and the adjacency Hamiltonian are on p. 3, including equation (1).",
+        "path": "README.md",
+        "prior_credit": "Kirkland, McLaren, Pereira, Plosker and Zhang prove the converse under the hypothesis that every eigenvector has a nonzero coordinate at the chosen interior vertex, and ask whether that hypothesis can be dropped. TrureTuring refutes the resulting universal implication with a five-vertex path with positive edge weights and zero potentials at the cited revision.",
+        "revision": "9a08469bbe668bd7cb1bb99f8676936214d82ad0",
+        "sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d"
+      },
+      "state": "preparing",
+      "target_digest": "c799ba0b40c13e05eecf42dd6c37290e8c63ae3be19b6e9c52713db7eda3ff8f"
+    }
+  }
 }
