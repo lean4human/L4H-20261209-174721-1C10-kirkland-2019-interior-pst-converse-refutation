@@ -24,6 +24,30 @@
           "value": "这个逆命题判定，当某些特征向量在所选内点的坐标为零时，一对镜像内点之间的完美态转移能否保证两端点之间也发生完美态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "Sizes below four have no distinct reflected interior pair. The midpoint of an odd path is excluded. Zero potentials are included, and time reversal preserves the modulus for real symmetric H.",
+        "correspondence": {
+          "conclusion": "The two endpoints of the same path have perfect state transfer at a positive time that may equal or differ from the interior readout time.",
+          "correspondence": "Set m = n − 1 and subtract one from each paper vertex label. Fin.rev is reflection, zero and Fin.last m are the endpoints, and the two scalar signs in the Lean exponential cancel.",
+          "definitions": "The frozen target uses the paper's XX adjacency matrix A in equation (1) with arbitrary real diagonal potentials. Its PST predicate is the modulus squared of the appropriate entry of exp(i t H), as on p. 3.",
+          "hypotheses": "For every n ≥ 4, every strictly positive real edge-weight family and every real potential family, choose a distinct reflected interior pair and assume it has perfect state transfer at some positive time. The question removes the full-support hypothesis.",
+          "reviewer": "site-review-ChbfeQGLVDHfQl1-HxUTw_QafuaBePIYQlX_bLkXIO4",
+          "scope": "The registration uses adjacency dynamics with or without potentials. The proof of Proposition 2.1 also discusses Laplacian dynamics. An adjacency counterexample already refutes a claim universal across the two dynamics. The p. 5 PGST observation and the p. 14 rational-weight conjecture have distinct statements.",
+          "source_statement": "The open question after Proposition 2.1, arXiv:1708.03283v2, §2 p. 5, asks if interior mirror perfect state transfer forces endpoint transfer even when an eigenvector vanishes at the selected interior vertex."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the Hamiltonian and PST directly. The separate solution imports the pinned TrureTuring module and references result, which has type ¬ claim.",
+        "domains": "Natural path size, strictly positive real edge weights, arbitrary real vertex potentials, finite vertex indices and two positive real readout times. Every mathematical object used in the implication is explicit.",
+        "evidence": {
+          "audit_sha256": "efef2dd8a92b3ceec43f4a66743f820599ce9e50dd03a377f0aad3cc8110a760",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78c5605ca730d84c608110957294e54e7fb73cc17db421ddc4cd350abdae53fd"
+        },
+        "nonvacuity": "The pinned TrureTuring declaration uses five vertices, positive edge weights and zero potentials. Its interior_transfer holds for zero-based vertices 1 and 3, while no_endpoint_transfer rules out every endpoint readout time.",
+        "preparer": "site-publication-9a08469bbe668bd7cb1bb99f8676936214d82ad0",
+        "reviewer": "site-review-ChbfeQGLVDHfQl1-HxUTw_QafuaBePIYQlX_bLkXIO4",
+        "source_sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d",
+        "target_digest": "c799ba0b40c13e05eecf42dd6c37290e8c63ae3be19b6e9c52713db7eda3ff8f"
+      },
       "source": {
         "authors": [
           "Steve Kirkland",
@@ -38,7 +62,7 @@
         "revision": "9a08469bbe668bd7cb1bb99f8676936214d82ad0",
         "sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c799ba0b40c13e05eecf42dd6c37290e8c63ae3be19b6e9c52713db7eda3ff8f"
     }
   }
