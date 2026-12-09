@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 4$. Label the vertices $1,\\ldots,n$. The edge $\\{k,k+1\\}$ has weight $r_k>0$ for $1\\le k<n$, and vertex $k$ has arbitrary potential $q_k\\in\\mathbb R$.",
+      "id": "path-domain",
+      "lean_fragment": "  ∀ m : ℕ, 3 ≤ m → ∀ (r : Fin m → ℝ), (∀ k, 0 < r k) →\n    ∀ (q : Fin (m + 1) → ℝ) (j : Fin (m + 1)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency Hamiltonian $H$ has diagonal entries $H_{kk}=q_k$, off-diagonal entries $H_{k,k+1}=H_{k+1,k}=r_k$, and all other entries zero. Paths without potentials have $q_k=0$ for all $k$.",
+      "id": "adjacency-hamiltonian",
+      "lean_fragment": "  Matrix.of fun i j =>\n    if i = j then (q i : ℂ)\n    else if h : (i : ℕ) + 1 = j then (r ⟨i, by have := j.isLt; omega⟩ : ℂ)\n    else if h' : (j : ℕ) + 1 = i then (r ⟨j, by have := i.isLt; omega⟩ : ℂ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct vertices $a,b$ and a time $t>0$, perfect state transfer at time $t$ means $\\left|(e^{\\mathrm{i}tH})_{ab}\\right|^2=1$.",
+      "id": "perfect-state-transfer",
+      "lean_fragment": "  Complex.normSq (NormedSpace.exp ((-t) • ((-Complex.I) • H)) a b) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every interior vertex $j$ with $2\\le j\\le n-1$ and $j\\ne n+1-j$",
+      "id": "interior-reflection",
+      "lean_fragment": "      1 ≤ j.val → j.val ≤ m - 1 → j.val ≠ m - j.val →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "perfect state transfer between $j$ and its reflected vertex $n+1-j$ at some time $t>0$ imply",
+      "id": "interior-premise",
+      "lean_fragment": "        (∃ t : ℝ, 0 < t ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) t j (Fin.rev j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "perfect state transfer between the endpoints $1$ and $n$ at some time $s>0$? The time $s$ may differ from $t$.",
+      "id": "endpoint-conclusion",
+      "lean_fragment": "        ∃ s : ℝ, 0 < s ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) s 0 (Fin.last m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question allows eigenvectors of $H$ whose $j$-th coordinate is zero.",
+      "id": "eigenvector-support",
+      "lean_fragment": "  ∀ m : ℕ, 3 ≤ m → ∀ (r : Fin m → ℝ), (∀ k, 0 < r k) →\n    ∀ (q : Fin (m + 1) → ℝ) (j : Fin (m + 1)),\n      1 ≤ j.val → j.val ≤ m - 1 → j.val ≠ m - j.val →\n        (∃ t : ℝ, 0 < t ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) t j (Fin.rev j)) →\n        ∃ s : ℝ, 0 < s ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) s 0 (Fin.last m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a08469bbe668bd7cb1bb99f8676936214d82ad0",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the universal adjacency-matrix implication with arbitrary real vertex potentials, distinct mirror interior vertices and independently existential positive readout times.",
+      "credit": "Steve Kirkland, Darian McLaren, Rajesh Pereira, Sarah Plosker and Xiaohong Zhang pose the unrestricted converse immediately after Proposition 2.1. TrureTuring's later five-vertex refutation is cited at the pinned declaration.",
+      "motivation": "Determine whether perfect state transfer between reflected interior vertices certifies endpoint transfer on the same positively weighted path when a spectral mode may have zero amplitude at the chosen vertex.",
+      "statement": "For every such path and every interior vertex $j$ with $2\\le j\\le n-1$ and $j\\ne n+1-j$, does perfect state transfer between $j$ and its reflected vertex $n+1-j$ at some time $t>0$ imply perfect state transfer between the endpoints $1$ and $n$ at some time $s>0$? The time $s$ may differ from $t$.\n\nThe question allows eigenvectors of $H$ whose $j$-th coordinate is zero.",
+      "title": "Kirkland et al.’s converse for interior perfect state transfer on weighted paths"
+    },
+    "zh": {
+      "contribution": "将邻接矩阵情形写成全称蕴含，显式容许任意实数顶点势、互异的镜像内点以及独立量化的两个正读出时刻。",
+      "credit": "Steve Kirkland、Darian McLaren、Rajesh Pereira、Sarah Plosker 和 Xiaohong Zhang 在命题 2.1 后提出去掉特征向量条件的逆命题。后续的五顶点否证归于所引固定声明中的 TrureTuring。",
+      "motivation": "考察当某个特征向量在所选内点的坐标可能为零时，一对镜像内点之间的完美态转移能否保证同一条正边权路径的端点转移。",
+      "statement": "对每条这样的路径及每个满足 $2\\le j\\le n-1$、$j\\ne n+1-j$ 的内点 $j$，若 $j$ 与其镜像顶点 $n+1-j$ 在某个时刻 $t>0$ 发生完美态转移，两端点 $1$ 与 $n$ 是否也会在某个时刻 $s>0$ 发生完美态转移？允许 $s$ 与 $t$ 不同。\n\n本题允许 $H$ 存在第 $j$ 个坐标为零的特征向量。",
+      "title": "Kirkland 等人的加权路径内点完美态转移逆命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174721-1C10-kirkland-2019-interior-pst-converse-refutation",
+  "review_scope": {
+    "boundary_cases": "Sizes below four have no distinct reflected interior pair. The midpoint of an odd path is excluded. Zero potentials are included, and time reversal preserves the modulus for real symmetric H.",
+    "correspondence": {
+      "conclusion": "The two endpoints of the same path have perfect state transfer at a positive time that may equal or differ from the interior readout time.",
+      "correspondence": "Set m = n − 1 and subtract one from each paper vertex label. Fin.rev is reflection, zero and Fin.last m are the endpoints, and the two scalar signs in the Lean exponential cancel.",
+      "definitions": "The frozen target uses the paper's XX adjacency matrix A in equation (1) with arbitrary real diagonal potentials. Its PST predicate is the modulus squared of the appropriate entry of exp(i t H), as on p. 3.",
+      "hypotheses": "For every n ≥ 4, every strictly positive real edge-weight family and every real potential family, choose a distinct reflected interior pair and assume it has perfect state transfer at some positive time. The question removes the full-support hypothesis.",
+      "reviewer": "site-review-ChbfeQGLVDHfQl1-HxUTw_QafuaBePIYQlX_bLkXIO4",
+      "scope": "The registration uses adjacency dynamics with or without potentials. The proof of Proposition 2.1 also discusses Laplacian dynamics. An adjacency counterexample already refutes a claim universal across the two dynamics. The p. 5 PGST observation and the p. 14 rational-weight conjecture have distinct statements.",
+      "source_statement": "The open question after Proposition 2.1, arXiv:1708.03283v2, §2 p. 5, asks if interior mirror perfect state transfer forces endpoint transfer even when an eigenvector vanishes at the selected interior vertex."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the Hamiltonian and PST directly. The separate solution imports the pinned TrureTuring module and references result, which has type ¬ claim.",
+    "domains": "Natural path size, strictly positive real edge weights, arbitrary real vertex potentials, finite vertex indices and two positive real readout times. Every mathematical object used in the implication is explicit.",
+    "nonvacuity": "The pinned TrureTuring declaration uses five vertices, positive edge weights and zero potentials. Its interior_transfer holds for zero-based vertices 1 and 3, while no_endpoint_transfer rules out every endpoint readout time.",
+    "preparer": "site-publication-9a08469bbe668bd7cb1bb99f8676936214d82ad0",
+    "reviewer": "site-review-ChbfeQGLVDHfQl1-HxUTw_QafuaBePIYQlX_bLkXIO4",
+    "source_sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d",
+    "target_digest": "c799ba0b40c13e05eecf42dd6c37290e8c63ae3be19b6e9c52713db7eda3ff8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Kirkland",
+      "Darian McLaren",
+      "Rajesh Pereira",
+      "Sarah Plosker",
+      "Xiaohong Zhang"
+    ],
+    "locator": "§2, printed and PDF p. 5, the open question immediately after Proposition 2.1, beginning “It is an open question if the converse holds”. The definition of perfect state transfer and the adjacency Hamiltonian are on p. 3, including equation (1).",
+    "path": "README.md",
+    "prior_credit": "Kirkland, McLaren, Pereira, Plosker and Zhang prove the converse under the hypothesis that every eigenvector has a nonzero coordinate at the chosen interior vertex, and ask whether that hypothesis can be dropped. TrureTuring refutes the resulting universal implication with a five-vertex path with positive edge weights and zero potentials at the cited revision.",
+    "revision": "9a08469bbe668bd7cb1bb99f8676936214d82ad0",
+    "sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d"
+  },
+  "source_digest": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d",
+  "sources": {
+    "README.md": {
+      "sha256": "3fecaf0395daebe347bee2fb9547739dd406dbe31754f386b9e67184221d047d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Adjacency Hamiltonian with real vertex potentials and real edge weights.\nThe matrix and transfer predicate follow the fixed TrureTuring definitions. -/\nnoncomputable def KirklandInteriorPath.hamiltonian {m : ℕ}\n    (r : Fin m → ℝ) (q : Fin (m + 1) → ℝ) :\n    Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ :=\n  Matrix.of fun i j =>\n    if i = j then (q i : ℂ)\n    else if h : (i : ℕ) + 1 = j then (r ⟨i, by have := j.isLt; omega⟩ : ℂ)\n    else if h' : (j : ℕ) + 1 = i then (r ⟨j, by have := i.isLt; omega⟩ : ℂ)\n    else 0\n\n/-- The squared modulus of the indicated entry of the positive-time propagator is one. -/\ndef KirklandInteriorPath.hasPST {V : Type*} [Fintype V] [DecidableEq V]\n    (H : Matrix V V ℂ) (t : ℝ) (a b : V) : Prop :=\n  Complex.normSq (NormedSpace.exp ((-t) • ((-Complex.I) • H)) a b) = 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 3 ≤ m → ∀ (r : Fin m → ℝ), (∀ k, 0 < r k) →\n    ∀ (q : Fin (m + 1) → ℝ) (j : Fin (m + 1)),\n      1 ≤ j.val → j.val ≤ m - 1 → j.val ≠ m - j.val →\n        (∃ t : ℝ, 0 < t ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) t j (Fin.rev j)) →\n        ∃ s : ℝ, 0 < s ∧ KirklandInteriorPath.hasPST\n          (KirklandInteriorPath.hamiltonian r q) s 0 (Fin.last m)\n",
+    "state": "preparing",
+    "target_digest": "c799ba0b40c13e05eecf42dd6c37290e8c63ae3be19b6e9c52713db7eda3ff8f"
+  },
+  "target_id": "proposition"
+}
